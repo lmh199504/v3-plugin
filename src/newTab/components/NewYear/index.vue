@@ -158,10 +158,8 @@ onUnmounted(() => {
 });
 </script>
 <style scoped lang="less">
-@import url('https://fonts.googleapis.com/css?family=Aleo');
-
 :root {
-	font-family: 'Aleo', sans-serif;
+	font-family: 'Aleo', 'Microsoft YaHei', sans-serif;
 }
 
 .content {

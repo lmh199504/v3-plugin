@@ -1,8 +1,13 @@
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import path from 'path';
+import { fileURLToPath, URL } from 'node:url';
 import { CRX_OUTDIR } from './globalConfig';
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons';
+import Icons from 'unplugin-icons/vite';
+import { FileSystemIconLoader } from 'unplugin-icons/loaders';
+import IconsResolver from 'unplugin-icons/resolver';
+import Components from 'unplugin-vue-components/vite';
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -24,7 +29,9 @@ export default defineConfig({
 
 	server: {
 		// 指定dev sever的端口号，默认为5173
-		port: 3000,
+		port: 3001,
+		// 端口被占用时直接报错退出（避免静默跳到其他端口）
+		strictPort: true,
 		// 自动打开浏览器运行以下页面
 		open: '/newTab.html',
 		// 设置反向代理
@@ -42,26 +49,47 @@ export default defineConfig({
 	resolve: {
 		alias: {
 			'@': path.resolve(__dirname, 'src'),
+			// PPTist 源码命名空间（src/pptist，源码内 @/ 已批量替换为 @pptist/）
+			'@pptist': fileURLToPath(new URL('./src/pptist', import.meta.url)),
+		},
+	},
+	css: {
+		preprocessorOptions: {
+			scss: {
+				// PPTist 样式变量/混入注入
+				additionalData: `
+					@import '@/pptist/assets/styles/variable.scss';
+					@import '@/pptist/assets/styles/mixin.scss';
+				`,
+			},
 		},
 	},
 	plugins: [
 		vue(),
+		// PPTist 图标自动解析（i-xxx 组件），不影响主项目其余代码
+		Components({
+			dirs: [],
+			resolvers: [
+				IconsResolver({
+					prefix: 'i',
+					customCollections: ['custom'],
+				}),
+			],
+		}),
+		Icons({
+			compiler: 'vue3',
+			autoInstall: false,
+			customCollections: {
+				custom: FileSystemIconLoader('src/pptist/assets/icons'),
+			},
+			scale: 1,
+			defaultClass: 'i-icon',
+		}),
 		createSvgIconsPlugin({
 			// 指定需要缓存的图标文件夹
 			iconDirs: [path.resolve(process.cwd(), 'src/icons')],
 			// 指定symbolId格式
 			symbolId: 'icon-[dir]-[name]',
-
-			/**
-			 * 自定义插入位置
-			 * @default: body-last
-			 */
-			// inject?: 'body-last' | 'body-first'
-
-			/**
-			 * custom dom id
-			 * @default: __svg__icons__dom__
-			 */
 			// customDomId: '__svg__icons__dom__',
 		}),
 	],

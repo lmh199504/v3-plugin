@@ -10,17 +10,6 @@ module.exports = {
 		'plugin:vue/vue3-essential',
 		'plugin:prettier/recommended',
 	],
-	overrides: [
-		{
-			env: {
-				node: true,
-			},
-			files: ['.eslintrc.{js,cjs}'],
-			parserOptions: {
-				sourceType: 'script',
-			},
-		},
-	],
 	parserOptions: {
 		ecmaVersion: 'latest',
 		parser: '@typescript-eslint/parser',
@@ -28,9 +17,8 @@ module.exports = {
 	},
 	plugins: ['@typescript-eslint', 'vue'],
 	rules: {
-		indent: ['error', 'tab'],
+		// 缩进/引号格式统一交给 prettier/prettier 管理（避免两套规则互相冲突）
 		'linebreak-style': ['error', 'windows'],
-		quotes: ['error', 'single'],
 		semi: ['error', 'always'],
 		'vue/multi-word-component-names': 'off',
 		'@typescript-eslint/no-explicit-any': 'off',
@@ -48,10 +36,27 @@ module.exports = {
 				semi: true,
 				trailingComma: 'es5',
 				bracketSpacing: true,
-				jsxBracketSameLine: false,
 				arrowParens: 'avoid',
 				endOfLine: 'crlf',
 			},
 		],
 	},
+	overrides: [
+		{
+			env: {
+				node: true,
+			},
+			files: ['.eslintrc.{js,cjs}'],
+			parserOptions: {
+				sourceType: 'script',
+			},
+		},
+		// pptist 为引入的第三方编辑器源码：放宽风格类检查
+		{
+			files: ['src/pptist/**/*.{ts,vue,js}'],
+			rules: {
+				'no-useless-escape': 'warn',
+			},
+		},
+	],
 };

@@ -1,7 +1,7 @@
 <script setup lang="ts"></script>
 <template>
 	<div class="lockwin">
-		<div>时间</div>
+		<div>{{ $t('时间') }}</div>
 		<div>sdfasd</div>
 	</div>
 </template>

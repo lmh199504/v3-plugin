@@ -1,13 +1,24 @@
 :root {
-  // 默认主题色
-  --primary-color: #429ce3;
-  // 白色
-  --white: #ffffff;
-  // 默认字体颜色
-  --text-color: #000000;
-  // 开始菜单背景色
-  --start-menu-bg: #3c3c3c;
+	// 默认主题色
+	--primary-color: #0078d7;
+	// 白色
+	--white: #ffffff;
+	// 默认字体颜色
+	--text-color: #000000;
+	// 开始菜单背景色
+	--start-menu-bg: #3c3c3c;
+	// 深色主题变量（浅色兜底）
+	--app-bg: #ffffff;
+	--app-fg: #333333;
+	--surface: #f2f2f2;
 }
+
 :root[theme='dark'] {
-  --primary-color: red;
+	--primary-color: #4cc2ff;
+	--white: #e6e6e6;
+	--text-color: #e0e0e0;
+	--start-menu-bg: #2b2b2b;
+	--app-bg: #1e1e1e;
+	--app-fg: #d4d4d4;
+	--surface: #252526;
 }

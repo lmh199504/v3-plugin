@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import path from 'path';
+import { fileURLToPath, URL } from 'node:url';
 import { CRX_OUTDIR } from './globalConfig';
 import externalGlobals from 'rollup-plugin-external-globals';
 
@@ -51,6 +52,18 @@ export default defineConfig({
 	resolve: {
 		alias: {
 			'@': path.resolve(__dirname, 'src'),
+			// PPTist 源码命名空间（与 vite.newTab.config.ts 保持一致，newTab 入口在此构建）
+			'@pptist': fileURLToPath(new URL('./src/pptist', import.meta.url)),
+		},
+	},
+	css: {
+		preprocessorOptions: {
+			scss: {
+				additionalData: `
+					@import '@/pptist/assets/styles/variable.scss';
+					@import '@/pptist/assets/styles/mixin.scss';
+				`,
+			},
 		},
 	},
 	plugins: [

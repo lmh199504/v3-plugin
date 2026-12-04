@@ -23,3 +23,11 @@ build/*
 *.njsproj
 *.sln
 *.sw?
+
+# 构建产物 / 签名密钥（不入库）
+build.crx
+build.pem
+
+# 构建临时产物 / 自动生成
+dist_tmp*
+components.d.ts

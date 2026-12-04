@@ -1,0 +1,9 @@
+/*
+ * PPTist 全局样式作用域化包装：
+ * 仅让 reset/基础样式作用于编辑器容器内部（.pptist-editor），
+ * 避免污染宿主页面（桌面磁贴、按钮等）。
+ * html/body 级选择器在嵌套后无匹配，天然失效。
+ */
+.pptist-editor {
+	@import '@pptist/assets/styles/global.scss';
+}
